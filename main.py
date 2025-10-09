@@ -1,6 +1,5 @@
 import re
 import time
-from copy import deepcopy
 from dataclasses import dataclass
 from collections import defaultdict
 from typing import Generator
@@ -84,12 +83,49 @@ def ne(values: Sequence[int], _: None) -> bool:
     return not equals(values)
 
 
+# EARLY BREAK FUNCTIONS - Returns True if the target can still be satisfied, e.g., the sum is less than 'add' target
+# or the sum of values are still less than 'lt' target
+def add_early_break(values: Sequence[int], target: int) -> bool:
+    return sum(values) <= target
+
+
+def equals_early_break(values: Sequence[int], _: None = None) -> bool:
+    return all(values[0] == v for v in values)
+
+
+def lt_early_break(values: Sequence[int], target: int) -> bool:
+    return sum(values) < target
+
+
+def gt_early_break(values: Sequence[int], target: int) -> bool:
+    return False
+
+
+def ne_early_break(values: Sequence[int], _: None) -> bool:
+    return len(set(values)) == len(values)
+
+
 OPERATIONS_MAP = {"+": add, "=": equals, "<": lt, ">": gt, "n": ne}
+OPERATIONS_EARLY_BREAK_MAP = {
+    "+": add_early_break,
+    "=": equals_early_break,
+    "<": lt_early_break,
+    ">": gt_early_break,
+    "n": ne_early_break,
+}
 
 
-def generate_directions(start: Position) -> Generator[Position, None, None]:
+def generate_directions(p: Position) -> Generator[Position, None, None]:
     for direction in (complex(-1, 0), complex(1, 0), complex(0, -1), complex(0, 1)):
-        yield start + direction
+        yield p + direction
+
+
+def passes_rules_check(values, rule) -> bool:
+    return OPERATIONS_MAP[rule.op](values, rule.target)
+
+
+def passes_partial_rules_check(values, rule) -> bool:
+    return OPERATIONS_EARLY_BREAK_MAP[rule.op](values, rule.target)
 
 
 def validate_rules(
@@ -99,10 +135,16 @@ def validate_rules(
 ) -> bool:
     for rule_loc, rule in rules.items():
         played_values = tuple(played_dominoes.get(val) for val in board_map[rule_loc])
-        if all(v is not None for v in played_values) and not OPERATIONS_MAP[rule.op](
-            played_values, rule.target
-        ):
-            return False
+
+        #  if every location for a rule is filled, check if it passes the rule test
+        if all(v is not None for v in played_values):
+            if not passes_rules_check(played_values, rule):
+                return False
+
+        # if only some of the location is filled, see if we can break early
+        elif any(partial := tuple(v for v in played_values if v)):
+            if not passes_partial_rules_check(partial, rule):
+                return False
     return True
 
 
@@ -129,7 +171,7 @@ def solve(
             for adjacent in generate_directions(next_position):
                 if adjacent in positions_remaining:
                     # try one way
-                    new_position_val = deepcopy(position_val)
+                    new_position_val = dict(position_val)
                     new_position_val[next_position] = domino[0]
                     new_position_val[adjacent] = domino[1]
                     if validate_rules(new_position_val, rules, board_map):
@@ -183,3 +225,4 @@ if __name__ == "__main__":
     stop = time.time()
     print_solution(solution)
     print(stop - start)
+    print(solution)

@@ -1,4 +1,5 @@
 from main import parse_input
+from main import print_solution
 from main import solve
 
 
@@ -49,7 +50,7 @@ def test_medium_20251008():
 def test_hard_20251008():
     dominoes, board, board_map, rules = parse_input("hard-20251008.txt")
     solution = solve(board, board_map, dominoes, rules)
-    assert solution == {
+    test_solution = {
         (2 + 2j): 5,
         (3 + 4j): 1,
         (4 + 1j): 0,
@@ -73,3 +74,49 @@ def test_hard_20251008():
         3j: 0,
         (3 + 3j): 5,
     }
+    # print_solution(solution)
+    # print_solution(test_solution)
+    assert solution == test_solution
+
+
+def test_hard_20251009():
+    dominoes, board, board_map, rules = parse_input("hard-20251009.txt")
+    solution = solve(board, board_map, dominoes, rules)
+    test_solution = {
+        (1 + 0j): 0,
+        (2 + 0j): 0,
+        (3 + 0j): 0,
+        (4 + 0j): 0,
+        (1 + 1j): 6,
+        (4 + 1j): 1,
+        (1 + 2j): 6,
+        (4 + 2j): 1,
+        3j: 6,
+        (1 + 3j): 1,
+        (2 + 3j): 1,
+        (3 + 3j): 1,
+        (4 + 3j): 1,
+        (5 + 3j): 1,
+        4j: 3,
+        (1 + 4j): 4,
+        (2 + 4j): 2,
+        (3 + 4j): 3,
+        (4 + 4j): 1,
+        (5 + 4j): 4,
+        5j: 3,
+        (1 + 5j): 0,
+        (2 + 5j): 2,
+        (3 + 5j): 5,
+        (4 + 5j): 5,
+        (5 + 5j): 4,
+        6j: 3,
+        (1 + 6j): 3,
+        (2 + 6j): 2,
+        (3 + 6j): 5,
+        (4 + 6j): 5,
+        (5 + 6j): 5,
+    }
+    print_solution(solution)
+    print()
+    print_solution(test_solution)
+    assert solution == test_solution
