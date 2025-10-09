@@ -1,0 +1,17 @@
+0015230156441306031411
+
+AAABC
+D.E.C
+FGGHI
+JJ.HI
+JKKKK
+
+A + 11
+B < 1
+C + 1
+D + 1
+G + 11
+H + 11
+I n
+J =
+K =

@@ -4,7 +4,7 @@ from main import solve
 
 
 def test_easy_20251008():
-    dominoes, board, board_map, rules = parse_input("easy-20251008.txt")
+    dominoes, board, board_map, rules = parse_input("boards/easy-20251008.txt")
     solution = solve(board, board_map, dominoes, rules)
     assert solution == {
         (1 + 4j): 3,
@@ -19,7 +19,7 @@ def test_easy_20251008():
 
 
 def test_medium_20251008():
-    dominoes, board, board_map, rules = parse_input("medium-20251008.txt")
+    dominoes, board, board_map, rules = parse_input("boards/medium-20251008.txt")
     solution = solve(board, board_map, dominoes, rules)
     assert solution == {
         (2 + 2j): 0,
@@ -48,7 +48,7 @@ def test_medium_20251008():
 
 
 def test_hard_20251008():
-    dominoes, board, board_map, rules = parse_input("hard-20251008.txt")
+    dominoes, board, board_map, rules = parse_input("boards/hard-20251008.txt")
     solution = solve(board, board_map, dominoes, rules)
     test_solution = {
         (2 + 2j): 5,
@@ -80,7 +80,7 @@ def test_hard_20251008():
 
 
 def test_hard_20251009():
-    dominoes, board, board_map, rules = parse_input("hard-20251009.txt")
+    dominoes, board, board_map, rules = parse_input("boards/hard-20251009.txt")
     solution = solve(board, board_map, dominoes, rules)
     test_solution = {
         (1 + 0j): 0,
