@@ -80,7 +80,7 @@ def gt(values: Sequence[int], target: int) -> bool:
 
 
 def ne(values: Sequence[int], _: None) -> bool:
-    return not equals(values)
+    return len(set(values)) == len(values)
 
 
 # EARLY BREAK FUNCTIONS - Returns True if the target can still be satisfied, e.g., the sum is less than 'add' target
@@ -98,7 +98,7 @@ def lt_early_break(values: Sequence[int], target: int) -> bool:
 
 
 def gt_early_break(values: Sequence[int], target: int) -> bool:
-    return False
+    return True
 
 
 def ne_early_break(values: Sequence[int], _: None) -> bool:
@@ -143,6 +143,7 @@ def validate_rules(
 
         # if only some of the location is filled, see if we can break early
         elif any(partial := tuple(v for v in played_values if v)):
+            partial = tuple(v for v in partial if v is not None)
             if not passes_partial_rules_check(partial, rule):
                 return False
     return True
@@ -219,7 +220,7 @@ def print_solution(solution: dict[Position, int]) -> None:
 
 
 if __name__ == "__main__":
-    dominoes, board, board_map, rules = parse_input("hard-20251009.txt")
+    dominoes, board, board_map, rules = parse_input("boards/hard-20251021.txt")
     start = time.time()
     solution = solve(board, board_map, dominoes, rules)
     stop = time.time()
