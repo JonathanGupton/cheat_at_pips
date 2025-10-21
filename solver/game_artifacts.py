@@ -9,9 +9,16 @@ Position = complex
 Region = str
 
 
+@dataclass
 class RuleOperation:
-    check: Callable[[Sequence[int]], bool]
-    partial_check: Callable[[Sequence[int | None]], bool]
+    _check: Callable[[Sequence[int], int | None], bool]
+    _partial_check: Callable[[Sequence[int | None], int | None], bool]
+
+    def check(self, values: Sequence[int | None], target=None) -> bool:
+        if None in values:
+            return self._partial_check(values, target)
+        else:
+            return self._check(values, target)
 
 
 @dataclass(slots=True)
@@ -19,6 +26,9 @@ class Rule:
     locs: str
     op: RuleOperation
     target: int | None = None
+
+    def check(self, values: Sequence[int | None]) -> bool:
+        return self.op.check(values, self.target)
 
 
 @dataclass(slots=True)
@@ -52,6 +62,14 @@ class DominoContainer:
 
     def __getitem__(self, i: int) -> Domino:
         return self.dominoes[i]
+
+
+@dataclass(slots=True, frozen=True)
+class PlayedDominoes:
+    dominoes: tuple[Domino, ...]
+
+    def __contains__(self, item: Domino):
+        return item in self.dominoes
 
 
 @dataclass
