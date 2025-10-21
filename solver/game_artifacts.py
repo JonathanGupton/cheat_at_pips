@@ -1,16 +1,23 @@
 from dataclasses import dataclass
 from dataclasses import field
+from typing import Callable
 from typing import Generator
 from typing import Iterator
+from typing import Sequence
 
 Position = complex
 Region = str
 
 
+class RuleOperation:
+    check: Callable[[Sequence[int]], bool]
+    partial_check: Callable[[Sequence[int | None]], bool]
+
+
 @dataclass(slots=True)
 class Rule:
     locs: str
-    op: str
+    op: RuleOperation
     target: int | None = None
 
 
