@@ -2,9 +2,14 @@ import re
 from collections import defaultdict
 from typing import Any
 from typing import Protocol
-from solver.game_artifacts import DominoContainer, RuleContainer, Board
+from solver.game_artifacts import DominoContainer
+from solver.game_artifacts import RuleContainer
+from solver.game_artifacts import Board
 from solver.game_artifacts import Position
 from solver.game_artifacts import Rule
+from solver.game_artifacts import RuleOperation
+from solver.rules import OPERATIONS_MAP
+from solver.rules import OPERATIONS_EARLY_BREAK_MAP
 
 
 class GameLoader(Protocol):
@@ -61,5 +66,10 @@ class GameStringLoader:
                 target = int(target)
             except TypeError:
                 pass
-            rc[loc] = Rule(loc, op, target)
+            rule_op_check = OPERATIONS_MAP[op]
+            rule_op_partial = OPERATIONS_EARLY_BREAK_MAP[op]
+            rule_operation = RuleOperation(
+                _check=rule_op_check, _partial_check=rule_op_partial
+            )
+            rc[loc] = Rule(loc, rule_operation, target)
         return rc
