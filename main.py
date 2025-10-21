@@ -19,6 +19,7 @@ class Rule:
 def parse_input(fp: str):
     with open(fp, "r") as f:
         dominoes, board, rules_str = f.read().split("\n\n")
+
     parsed_dominoes = parse_dominoes(dominoes)
     position_char, char_positions = parse_board(board)
     rules = parse_rules(rules_str)
@@ -40,6 +41,8 @@ def parse_board(board: str) -> tuple[dict[Position, str], dict[str, list[Positio
 
 def parse_dominoes(domino_str: str) -> tuple[Domino, ...]:
     """Convert string of domino values into separated tuples"""
+    if len(domino_str) % 2 != 0:
+        raise ValueError(f"{domino_str} length {len(domino_str)} not even")
     _dominoes = []
     l = len(domino_str)
     i = 0
