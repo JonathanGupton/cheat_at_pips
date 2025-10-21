@@ -125,7 +125,7 @@ def test_hard_20251009():
 def test_easy_20251009():
     dominoes, board, board_map, rules = parse_input("boards/easy-20251009.txt")
     solution = solve(board, board_map, dominoes, rules)
-    test_solution ={
+    test_solution = {
         0j: 6,
         (3 + 0j): 4,
         1j: 6,
@@ -138,5 +138,45 @@ def test_easy_20251009():
         (1 + 4j): 1,
         (2 + 4j): 1,
         (3 + 4j): 5,
+    }
+    assert solution == test_solution
+
+
+def test_hard_20251021():
+    dominoes, board, board_map, rules = parse_input("boards/hard-20251021.txt")
+    solution = solve(board, board_map, dominoes, rules)
+    test_solution = {
+        0j: 6,
+        (1 + 0j): 6,
+        (2 + 0j): 2,
+        (3 + 0j): 2,
+        (4 + 0j): 3,
+        (5 + 0j): 3,
+        (6 + 0j): 5,
+        (7 + 0j): 5,
+        1j: 1,
+        (2 + 1j): 3,
+        (5 + 1j): 1,
+        (7 + 1j): 0,
+        (2 + 2j): 4,
+        (3 + 2j): 2,
+        (4 + 2j): 0,
+        (5 + 2j): 0,
+        (2 + 3j): 3,
+        (3 + 3j): 1,
+        (4 + 3j): 1,
+        (5 + 3j): 0,
+        (1 + 4j): 6,
+        (2 + 4j): 6,
+        (3 + 4j): 4,
+        (4 + 4j): 4,
+        (5 + 4j): 3,
+        (6 + 4j): 2,
+        (1 + 5j): 5,
+        (2 + 5j): 6,
+        (3 + 5j): 4,
+        (4 + 5j): 4,
+        (5 + 5j): 2,
+        (6 + 5j): 2,
     }
     assert solution == test_solution
